@@ -112,3 +112,20 @@ input.raro{border-color:#c98a00;background:#fff4cc;color:#1a1a1a}
 .qr-corral{display:block;width:100%;max-width:360px;margin:auto}
 @media print{.qr-corral{width:6cm}}
 .qr-parte{font-size:1.4em;margin:4px 0}
+
+/* Avisos de 30 días: parto y secado con su dibujo y su color, para no confundirlos de un vistazo. */
+.aviso{display:inline-block;padding:1px 10px;margin:3px 0;border-radius:12px;border:1px solid}
+.aviso.parto{background:#f1e8f8;color:#5b2a86;border-color:#5b2a86}
+.aviso.secar{background:#e4eefa;color:#1d4f86;border-color:#1d4f86;border-width:2px;border-style:dashed} /* rayitas: se distingue del parto aunque no se vean los colores */
+/* Gota tachada (secar = dejar de ordeñar), pintada con el color del texto. */
+.sin-gota{display:inline-block;width:1em;height:1em;margin-right:.25em;vertical-align:-.15em;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3C12 3 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3 12 3z'/%3E%3Cpath d='M4 4l16 17'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 3C12 3 6 10 6 14.5a6 6 0 0 0 12 0C18 10 12 3 12 3z'/%3E%3Cpath d='M4 4l16 17'/%3E%3C/svg%3E") center/contain no-repeat}
+.aviso.atrasado{background:#fde8e8;color:var(--bad);border-color:var(--bad);border-width:2px;font-weight:700} /* el secado atrasado conserva sus rayitas */
+@media (prefers-color-scheme:dark){
+  .aviso.parto{background:#3a2a4a;color:#e6ceff;border-color:#e6ceff}
+  .aviso.secar{background:#1f3347;color:#bcdaff;border-color:#bcdaff}
+  .aviso.atrasado{background:#4a1f1f;color:var(--bad);border-color:var(--bad)} /* al final: gana a cualquier tipo, también a uno nuevo */
+}
+/* Texto que solo oye el lector de pantalla (por ejemplo, la pausa entre dos avisos). */
+.solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

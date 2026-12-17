@@ -1,6 +1,6 @@
 import { h, Fragment } from '../jsx';
 import { abrirPesaje } from './Pesaje';
-import { Animal, alertas, coincide, cuantos, diasHasta, edad, estaSeca, fincas, haceCuanto, kilos, porArete, prenezAbierta, retiro, textoEvento, totalPesaje, ultimoEvento, ultimoPesaje } from '../datos';
+import { Animal, alertas, coincide, diasHasta, edad, estaSeca, fincas, haceCuanto, kilos, claseAviso, textoAviso, porArete, prenezAbierta, retiro, textoEvento, totalPesaje, ultimoEvento, ultimoPesaje } from '../datos';
 import { abrir, est, ir, render, verEjemplo } from '../estado';
 import { AvisoRespaldo, CopiaSeguridad } from '../componentes/CopiaSeguridad';
 import { EliminarDatos } from '../componentes/EliminarDatos';
@@ -14,10 +14,6 @@ const abrible = (a: Animal) => ({
   onKeyDown: (e: KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(a.arete) } },
 });
 
-// Texto corto de un aviso: "parto en 4 días", "secado atrasado 56 días".
-const textoAviso = (que: string, d: number) => que === 'Secar'
-  ? (d < 0 ? `secado atrasado ${cuantos(-d, 'día', 'días')}` : d === 0 ? 'secar hoy' : `secar en ${cuantos(d, 'día', 'días')}`)
-  : (d < 0 ? `parto atrasado ${cuantos(-d, 'día', 'días')} (¿ya parió?)` : d === 0 ? 'parto hoy' : `parto en ${cuantos(d, 'día', 'días')}`);
 
 // Un renglón por animal, con todo lo que le toca.
 function Alertas() {
@@ -34,7 +30,9 @@ function Alertas() {
           <li class="ev">
             <button type="button" class="item" onClick={() => abrir(xs[0].a.arete)}>
               <span><NombreYArete nombre={xs[0].a.nombre} arete={xs[0].a.arete} /><br />
-                {xs.map((x, i) => { const d = diasHasta(x.f); return <>{i ? ' · ' : ''}<span class={d < 0 ? 'bad' : 'warn'}>{textoAviso(x.que, d)}</span></> })}
+                {/* El dibujo no se lee en voz alta: el texto ya dice parto o secar. */}
+                {xs.map((x, i) => { const d = diasHasta(x.f), c = claseAviso(x.que, d); return <>{i ? <span class="solo-lector">, </span> : ''}{i ? ' ' : ''}<span class={c}>
+                  {c.includes('parto') ? <span aria-hidden="true">🍼 </span> : c.includes('secar') ? <span class="sin-gota" aria-hidden="true"></span> : null}{textoAviso(x.que, d)}</span></> })}
               </span>
             </button>
           </li>
