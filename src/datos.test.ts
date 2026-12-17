@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ficha, inventario, partos, pesajes, salidas, traslados } from './reportes';
-import { Animal, Db, KEY, alertas, concentrado, juntar, cargar, datosDeEjemplo, esRepeticion, guardar, textoEvento, anotadoEl, limpiarAnimal, cambiosDesde, coincide, exacta, buscar, diceBorrar, problemaAlCargar, edad, esRaro, fusionar, guardarPesajes, leerKilos, pesajeDe, prenezAbierta, sumarDias, totalPesaje, trasladar, vacasDeLeche } from './datos';
+import { claseAviso, textoAviso, Animal, Db, KEY, alertas, concentrado, juntar, cargar, datosDeEjemplo, esRepeticion, guardar, textoEvento, anotadoEl, limpiarAnimal, cambiosDesde, coincide, exacta, buscar, diceBorrar, problemaAlCargar, edad, esRaro, fusionar, guardarPesajes, leerKilos, pesajeDe, prenezAbierta, sumarDias, totalPesaje, trasladar, vacasDeLeche } from './datos';
 
 const vaca = (tipo: 'leche' | 'carne', eventos: Animal['eventos']): Animal =>
   ({ arete: 'X', nombre: '', tipo, nac: '', finca: '', sexo: 'H', raza: '', categoria: '', notas: '', eventos });
@@ -381,5 +381,20 @@ describe('concentrado sugerido', () => {
     const r = pesajes(db, '2026-09-11').secciones[0];
     expect(r.filas[0].slice(2, 6)).toEqual(['—', '6 kg', '6 kg', '2 kg']);
     expect(r.nota).toContain('un solo ordeño');
+  });
+});
+
+describe('avisos de 30 días', () => {
+  it('cada tipo con su clase; atrasado solo si ya pasó la fecha', () => {
+    expect(claseAviso('Secar', 3)).toBe('aviso secar');
+    expect(claseAviso('Parto probable', 0)).toBe('aviso parto');
+    expect(claseAviso('Parto probable', -1)).toBe('aviso parto atrasado');
+    expect(claseAviso('Vacuna', 5)).toBe('aviso'); // un tipo nuevo no se pinta como parto
+    expect(textoAviso('Secar', -2)).toBe('secado atrasado 2 días');
+    expect(textoAviso('Parto probable', 1)).toBe('parto en 1 día');
+    expect(claseAviso('Secar', -1)).toBe('aviso secar atrasado');
+    expect(claseAviso('Vacuna', -1)).toBe('aviso atrasado');
+    expect(textoAviso('Vacuna', 5)).toBe('vacuna en 5 días'); // un tipo nuevo no dice «parto»
+    expect(textoAviso('Vacuna', -1)).toBe('vacuna atrasado 1 día');
   });
 });

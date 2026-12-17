@@ -152,6 +152,14 @@ function gestacion(eventos: Evento[]) {
   }
   return base ? { base, porMeses } : null;
 }
+// Texto corto de un aviso: "parto en 4 días", "secado atrasado 56 días".
+export const textoAviso = (que: string, d: number) => que === 'Secar'
+  ? (d < 0 ? `secado atrasado ${cuantos(-d, 'día', 'días')}` : d === 0 ? 'secar hoy' : `secar en ${cuantos(d, 'día', 'días')}`)
+  : que === 'Parto probable' ? (d < 0 ? `parto atrasado ${cuantos(-d, 'día', 'días')} (¿ya parió?)` : d === 0 ? 'parto hoy' : `parto en ${cuantos(d, 'día', 'días')}`)
+  : (d < 0 ? `${que.toLowerCase()} atrasado ${cuantos(-d, 'día', 'días')}` : d === 0 ? `${que.toLowerCase()} hoy` : `${que.toLowerCase()} en ${cuantos(d, 'día', 'días')}`);
+// Clases de la etiqueta del aviso: cada tipo con su color; un tipo nuevo sale neutro, no como parto.
+export const claseAviso = (que: string, d: number) =>
+  'aviso' + (que === 'Secar' ? ' secar' : que === 'Parto probable' ? ' parto' : '') + (d < 0 ? ' atrasado' : '');
 // Celo de una vaca que estaba preñada: es una repetición y anuló esa preñez.
 export function esRepeticion(a: Animal, e: Evento) {
   const o = ordenados(a);
