@@ -398,3 +398,31 @@ describe('avisos de 30 días', () => {
     expect(textoAviso('Vacuna', -1)).toBe('vacuna atrasado 1 día');
   });
 });
+
+describe('configuración de días (en cada teléfono)', () => {
+  const guardado: Record<string, string> = {};
+  const tel = { getItem: (k: string) => guardado[k] ?? null, setItem: (k: string, v: string) => { guardado[k] = v }, removeItem: (k: string) => { delete guardado[k] } };
+  afterEach(() => { vi.unstubAllGlobals(); for (const k in guardado) delete guardado[k] });
+  it('cambia parto, secado y la ventana de avisos; ignora valores fuera de límite', async () => {
+    vi.stubGlobal('localStorage', tel);
+    const { ajustes, guardarAjustes, ajustesDeSiempre } = await import('./ajustes');
+    const v = vaca('leche', [{ id: 'a', tipo: 'monta', fecha: '2026-01-01', nota: '' }]);
+    expect(guardarAjustes({ gestacion: 280, secado: 45, avisos: 10 })).toBe(true);
+    expect(prenezAbierta(v)).toEqual({ parto: sumarDias('2026-01-01', 280), secado: sumarDias('2026-01-01', 280 - 45) });
+    expect(alertas({ animales: { X: v } }, sumarDias('2026-01-01', 280 - 45 - 11)).length).toBe(0); // a 11 días: fuera de 10
+    expect(alertas({ animales: { X: v } }, sumarDias('2026-01-01', 280 - 45 - 10)).length).toBe(1);
+    guardado['ganado.v1.ajustes'] = JSON.stringify({ gestacion: 999, secado: 'x', avisos: 15 });
+    expect(ajustes()).toEqual({ gestacion: 283, secado: 60, avisos: 15 });
+    ajustesDeSiempre();
+    expect(ajustes()).toEqual({ avisos: 30, secado: 60, gestacion: 283 });
+  });
+  it('volver todo a como venía solo toca los días y la letra', async () => {
+    vi.stubGlobal('localStorage', tel);
+    const { volverTodo, guardarAjustes, deSiempre } = await import('./ajustes');
+    guardado[KEY] = '{"animales":{}}'; guardado['ganado.v1.respaldo'] = '2026-12-01'; guardado['ganado.v1.letra'] = '1';
+    guardarAjustes({ secado: 45 });
+    expect(volverTodo()).toBe(true);
+    expect(guardado).toEqual({ [KEY]: '{"animales":{}}', 'ganado.v1.respaldo': '2026-12-01', 'ganado.v1.letra': '0' });
+    expect(deSiempre()).toBe('30, 60 y 283');
+  });
+});

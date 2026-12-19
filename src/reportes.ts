@@ -1,3 +1,4 @@
+import { ajustes } from './ajustes';
 // Cada reporte es un objeto simple que se pinta igual en pantalla, en PDF (imprimir) y en imagen (para enviar por mensaje).
 import { Animal, Db, EVENTOS, MOTIVOS, REGLA_CONCENTRADO, concentrado, cuantos, kilos, pesajeDe, totalPesaje, diasHasta, edad, fmt, hoy, nombreA, ordenados, porArete, textoEvento, prenezAbierta, retiro } from './datos';
 
@@ -41,7 +42,7 @@ export function partos(db: Db): Reporte {
   return {
     titulo: 'Próximos partos y secados', sub: `${cuantos(filas.length, 'vaca preñada', 'vacas preñadas')} · ${fmt(hoy())}`,
     secciones: [{
-      titulo: '', nota: filas.length ? 'Parto = monta + 283 días. Secar 60 días antes (solo leche).' : 'No hay vacas preñadas anotadas.',
+      titulo: '', nota: filas.length ? `Parto = monta + ${ajustes().gestacion} días. Secar ${ajustes().secado} días antes (solo leche).` : 'No hay vacas preñadas anotadas.',
       cols: ['Arete', 'Nombre', 'Finca', 'Parto', 'Secar', 'Cuándo'], filas,
     }],
   };

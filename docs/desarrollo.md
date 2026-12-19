@@ -41,10 +41,11 @@ src/
   reportes.ts         Reportes como datos + reporteAImagen() (canvas)
   qr.tsx              Generar y leer códigos QR (qrcode, jsqr), formato del QR
   config.ts           Correo de comentarios y URL del repositorio
+  ajustes.ts          Días de avisos, secado y gestación, guardados en cada teléfono (ganado.v1.ajustes)
   senasa.ts           Leer el Excel de SENASA (.xlsx sin librerías) y agregar sus aretes
   estilos.css         Todos los estilos (claro/oscuro, letra grande, impresión)
   componentes/        Piezas reutilizables: Arete, CopiaSeguridad, EliminarDatos, Comentarios, Encabezado, Ordenos
-  vistas/             Una pantalla por archivo: Lista, Ficha, Pesaje, Mover, Reportes, Codigos, Senasa
+  vistas/             Una pantalla por archivo: Lista, Ficha, Pesaje, Mover, Reportes, Codigos, Senasa, Configuracion
   storybook.tsx       Historias del catálogo /storybook
   *.test.ts           Pruebas de datos.ts, reportes.ts, qr.tsx y senasa.ts
 docs/
@@ -96,15 +97,15 @@ interface Evento {
 }
 ```
 
-Otras claves: `ganado.v1.respaldo` (fecha de la última copia enviada o guardada; recuperar no cuenta), `ganado.v1.letra` (letra grande) y `ganado.v1.danado-<ms>` (datos ilegibles rescatados, ver auditoría).
+Otras claves: `ganado.v1.respaldo` (fecha de la última copia enviada o guardada; recuperar no cuenta), `ganado.v1.letra` (letra grande), `ganado.v1.ajustes` (días de avisos, secado y gestación; `ajustes.ts`, no van en la copia), `ganado.v1.vioConfig` (ya abrió Configuración: se deja de mostrar la pista de la letra) y `ganado.v1.danado-<ms>` (datos ilegibles rescatados, ver auditoría).
 
 **Regla de oro: no romper el formato.** Los teléfonos guardan datos y copias viejas que deben seguir abriendo. Agregue campos **opcionales** y tipos de evento nuevos; no renombre ni quite campos. Si un cambio exige migrar datos, es un cambio mayor: proponerlo antes (y subir la versión mayor).
 
 ### Reglas del hato (`datos.ts`)
 
-- **Parto probable:** última monta + `GESTACION` (283 días). Si no hay monta, se usa la preñez confirmada. Si la preñez trae `meses` (0,5 a 9, en medios meses, `mesesValidos`), la base es su fecha − `meses × 30,4` días y manda sobre la monta anterior; una monta anotada después vuelve a mandar. Un parto, aborto o celo posterior cierra la preñez (`prenezAbierta`); ese celo se muestra como repetición (`esRepeticion`). Los machos nunca tienen preñez.
-- **Secado:** parto probable − `SECADO_ANTES` (60 días), solo en vacas de leche. **Seca:** último secado posterior al último parto (`estaSeca`).
-- **Avisos:** partos y secados a 30 días o menos (`alertas`), con `textoAviso` y `claseAviso` (`.aviso.parto`, `.aviso.secar` con borde de rayitas y gota tachada `.sin-gota`, `.atrasado`).
+- **Parto probable:** última monta + `ajustes().gestacion` (283 días por defecto, 260–300). Si no hay monta, se usa la preñez confirmada. Si la preñez trae `meses` (0,5 a 9, en medios meses, `mesesValidos`), la base es su fecha − `meses × 30,4` días y manda sobre la monta anterior; una monta anotada después vuelve a mandar. Un parto, aborto o celo posterior cierra la preñez (`prenezAbierta`); ese celo se muestra como repetición (`esRepeticion`). Los machos nunca tienen preñez.
+- **Secado:** parto probable − `ajustes().secado` (60 por defecto, 30–90), solo en vacas de leche. **Seca:** último secado posterior al último parto (`estaSeca`).
+- **Avisos:** partos y secados a `ajustes().avisos` días o menos (30 por defecto, 7–120; `alertas`), con `textoAviso` y `claseAviso` (`.aviso.parto`, `.aviso.secar` con borde de rayitas y gota tachada `.sin-gota`, `.atrasado`).
 - **Pesaje:** un evento por vaca y día (`guardarPesajes` reemplaza). `leerKilos` acepta coma, rechaza más de `MAX_KILOS` (60) por ordeño. `esRaro`: más del doble o menos de la mitad que la vez anterior.
 - **Concentrado:** `concentrado(kg)` = kg de leche del día ÷ `LECHE_POR_KG_CONCENTRADO` (3), redondeado a 0,1; el total del día es la suma por vaca. Un pesaje con un solo ordeño se avisa ("solo con un ordeño") porque el concentrado sale solo sobre ese ordeño. El ordeño sin pesar se muestra «—» con `componentes/Ordenos.tsx`.
 - **Kilos en pantalla:** `kilos()` usa un espacio que no se parte (`\u00a0`) entre el número y "kg", y la clase `.nw` une ícono y valor: nunca salen cortados. En la foto de un reporte, la letra de las tablas se achica (30 → 27 → 24 px) para no partir palabras, y es una sola para toda la imagen: la que necesita la tabla más ancha; en pantalla, solo la tabla se desliza de lado (`.desliza`), con una pista en el celular.

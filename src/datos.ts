@@ -1,6 +1,6 @@
+import { ajustes } from './ajustes';
 // Datos, fechas y reglas del hato. Mismo formato que la versión de un solo archivo: los respaldos viejos siguen sirviendo.
 export const KEY = 'ganado.v1';
-export const GESTACION = 283, SECADO_ANTES = 60;
 
 export const EVENTOS = {
   celo: 'Celo (ciclo)', monta: 'Monta / inseminación', prenez: 'Preñez confirmada', parto: 'Parto',
@@ -74,12 +74,12 @@ export function cargar(): Db {
     if (malos) {
       // Primero el rescate; lo limpio se guarda solo si el rescate quedó, y así el aviso no se repite en cada apertura.
       try { localStorage.setItem(KEY + '.danado-' + Date.now(), crudo!); localStorage.setItem(KEY, JSON.stringify(db)) } catch { /* sin espacio */ }
-      problemaAlCargar = `${malos === 1 ? 'Se quitó 1 dato dañado' : `Se quitaron ${malos} datos dañados`}. Lo de antes quedó aparte en ⚙️ Copia de seguridad.`;
+      problemaAlCargar = `${malos === 1 ? 'Se quitó 1 dato dañado' : `Se quitaron ${malos} datos dañados`}. Lo de antes quedó aparte en 💾 Copia de seguridad.`;
     }
   } catch {
     // Se guarda lo ilegible aparte antes de seguir: el próximo guardado no debe borrar lo único que había.
     try { if (crudo) localStorage.setItem(KEY + '.danado-' + Date.now(), crudo) } catch { /* sin espacio */ }
-    problemaAlCargar = 'No se pudieron leer los datos. Quedaron aparte en ⚙️ Copia de seguridad; recupere su copia.';
+    problemaAlCargar = 'No se pudieron leer los datos. Quedaron aparte en 💾 Copia de seguridad; recupere su copia.';
   }
   return db;
 }
@@ -165,23 +165,24 @@ export function esRepeticion(a: Animal, e: Evento) {
   const o = ordenados(a);
   return e.tipo === 'celo' && a.sexo !== 'M' && !!baseAbierta(o.slice(0, o.indexOf(e)));
 }
-export function prenezAbierta(a: Animal) {
+export function prenezAbierta(a: Animal, dias = ajustes()) {
   const g = a.sexo === 'M' ? null : gestacion(ordenados(a));
   if (!g) return null;
-  const parto = sumarDias(g.base, GESTACION);
-  return { parto, secado: a.tipo === 'leche' ? sumarDias(parto, -SECADO_ANTES) : null, ...(g.porMeses && { porMeses: true }) };
+  const parto = sumarDias(g.base, dias.gestacion);
+  return { parto, secado: a.tipo === 'leche' ? sumarDias(parto, -dias.secado) : null, ...(g.porMeses && { porMeses: true }) };
 }
 
 export function alertas(db: Db, desde = hoy()) {
+  const dias = ajustes(); // una vez por pantalla, no por animal
   const out: { a: Animal; que: string; f: string }[] = [];
   for (const a of Object.values(db.animales)) {
     if (retiro(a)) continue;
-    const p = prenezAbierta(a); if (!p) continue;
-    const yaSeco = a.eventos.some(e => e.tipo === 'secado' && e.fecha >= sumarDias(p.parto, -GESTACION));
+    const p = prenezAbierta(a, dias); if (!p) continue;
+    const yaSeco = a.eventos.some(e => e.tipo === 'secado' && e.fecha >= sumarDias(p.parto, -dias.gestacion));
     if (p.secado && !yaSeco) out.push({ a, que: 'Secar', f: p.secado });
     out.push({ a, que: 'Parto probable', f: p.parto });
   }
-  return out.filter(x => diasHasta(x.f, desde) <= 30).sort((x, y) => x.f.localeCompare(y.f));
+  return out.filter(x => diasHasta(x.f, desde) <= dias.avisos).sort((x, y) => x.f.localeCompare(y.f));
 }
 
 // Mueve el animal a otra finca y deja el traslado en su historial.

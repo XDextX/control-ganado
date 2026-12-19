@@ -7,7 +7,7 @@ import { detenerCamara } from './qr';
 
 const REPORTES: TipoReporte[] = ['inventario', 'partos', 'salidas', 'traslados', 'pesajes', 'ficha'];
 
-const VISTAS = ['lista', 'reportes', 'reporte', 'animal', 'qr', 'escaner', 'cambios', 'mover', 'pesaje', 'senasa'] as const;
+const VISTAS = ['lista', 'reportes', 'reporte', 'animal', 'qr', 'escaner', 'cambios', 'mover', 'pesaje', 'senasa', 'ajustes'] as const;
 export type Vista = typeof VISTAS[number];
 
 export const est = {
@@ -68,6 +68,7 @@ export function restaurarPantalla() {
 }
 
 export function ir(v: Vista) {
+  if (v !== est.vista) salida.frenar = null;
   detenerCamara(); quitarError('otros'); if (v !== est.vista) est.anterior = est.vista; est.vista = v; render(); scrollTo(0, 0);
   document.querySelector<HTMLElement>('main')?.focus({ preventScroll: true }); // quien usa lector de pantalla empieza en la pantalla nueva
   // Fuera de la lista se deja un paso en el historial: así el botón "atrás" del teléfono vuelve en vez de cerrar la app.
@@ -78,6 +79,7 @@ export function volver() { est.actual = null; ir('lista'); if (history.state?.ap
 
 // Botón "atrás" del teléfono: hace lo mismo que el "← Volver" de cada pantalla.
 addEventListener('popstate', () => {
+  if (est.vista !== 'lista' && salida.frenar?.()) { history.pushState({ app: 1 }, ''); return } // se queda y pregunta
   est.senasa = null; // el Excel leído solo sirve en su pantalla
   if (est.vista === 'lista') return; // ya volvió con el botón de la pantalla
   if (est.vista === 'qr') return ir('animal');
@@ -170,11 +172,18 @@ export function errorCampo(campo: HTMLElement, texto: string) {
   let p = document.getElementById(id);
   if (!p) {
     p = <p id={id} class="error-campo" role="alert" /> as HTMLElement;
-    campo.after(p); campo.setAttribute('aria-describedby', id);
-    campo.addEventListener('input', () => { p!.textContent = '' });
+    campo.after(p); campo.setAttribute('aria-describedby', [campo.getAttribute('aria-describedby'), id].filter(Boolean).join(' '));
+    campo.addEventListener('input', () => quitarErrorCampo(campo));
   }
-  p.textContent = texto; campo.focus();
+  p.textContent = texto; campo.setAttribute('aria-invalid', 'true'); campo.classList.add('malo'); campo.focus();
 }
+// Quita el error de un campo (al escribir, o al elegir en un grupo de botones, que no da evento input).
+export function quitarErrorCampo(campo: HTMLElement) {
+  document.getElementById(campo.id + '-error')?.replaceChildren();
+  campo.removeAttribute('aria-invalid'); campo.classList.remove('malo');
+}
+// Una pantalla puede pedir que el «atrás» del teléfono no salga todavía (p. ej. días sin guardar): devuelve true si lo frena.
+export const salida = { frenar: null as null | (() => boolean) };
 // Quita avisos rojos: los de otros errores (al cambiar de pantalla o leer bien un archivo), el de guardado, o todos.
 // Si el aviso tenía el foco, el foco pasa a la pantalla en vez de perderse en <body>.
 export function quitarError(cuales: 'otros' | 'guardado' | 'todos' = 'todos') {

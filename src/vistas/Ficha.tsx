@@ -1,6 +1,6 @@
 import { h } from '../jsx';
 import { Animal, CAMPOS, Evento, mesesValidos, CATEGORIAS, areteValido, esRepeticion, juntar, nombreA, EVENTOS, MOTIVOS, TipoEvento, fincas, fmt, hoy, kilos, nuevoId, ordenados, pesajeDe, prenezAbierta, retiro, textoEvento, totalPesaje, trasladar, ultimoPesaje } from '../datos';
-import { abrir, avisarError, errorCampo, est, guardarYAvisar, ir, mostrarReporte, render, volver } from '../estado';
+import { abrir, avisarError, errorCampo, quitarErrorCampo, est, guardarYAvisar, ir, mostrarReporte, render, volver } from '../estado';
 import { EliminarAnimal } from '../componentes/EliminarDatos';
 import { NombreYArete } from '../componentes/Arete';
 import { Ordenos } from '../componentes/Ordenos';
@@ -83,7 +83,7 @@ const OTROS: [TipoEvento, string, string?][] = [
 function NuevoEvento({ a }: { a: Animal }) {
   let tipo!: HTMLInputElement, motivo!: HTMLInputElement, otroBox!: HTMLElement, form!: HTMLElement, destinoBox!: HTMLElement, mesesBox!: HTMLElement, guardarBtn!: HTMLElement;
   const elegir = (t: string, m: string, boton: HTMLElement) => {
-    tipo.value = t; motivo.value = m; document.getElementById('f-que-error')?.replaceChildren();
+    tipo.value = t; motivo.value = m; quitarErrorCampo(document.getElementById('f-que')!);
     for (const b of form.querySelectorAll('.eventos button')) b.setAttribute('aria-pressed', String(b === boton));
     destinoBox.classList.toggle('hide', t !== 'traslado');
     mesesBox.classList.toggle('hide', t !== 'prenez');
