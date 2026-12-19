@@ -129,3 +129,7 @@ input.raro{border-color:#c98a00;background:#fff4cc;color:#1a1a1a}
 }
 /* Texto que solo oye el lector de pantalla (por ejemplo, la pausa entre dos avisos). */
 .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Configuración: lo que borra queda aparte, lejos de lo inofensivo. */
+.zona-peligro{margin-top:36px;padding-top:12px;border-top:2px solid var(--line)}
+/* En el ejemplo: se ve que no se puede cambiar (gris y con 🔒), no solo por el color. */
+.bloqueado{background:var(--bg);color:var(--mut);border-style:dashed}

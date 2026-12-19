@@ -59,7 +59,7 @@ const AYUDA_VIEJA = 'Si el otro teléfono dice que el código no es de la app, q
 export function QrDeDatos({ datos }: { datos: Db }) {
   const caja = <div><p class="mut">Preparando el código…</p></div> as HTMLElement;
   partesQr(datos).then(partes => {
-    if (partes.length > MAX_PARTES) return caja.replaceChildren(<p class="bad">Son demasiados datos para pasarlos con códigos QR. Use “⚙️ Copia de seguridad → 📲 Enviar una copia” y mándela por mensaje.</p>);
+    if (partes.length > MAX_PARTES) return caja.replaceChildren(<p class="bad">Son demasiados datos para pasarlos con códigos QR. Use “💾 Copia de seguridad → 📲 Enviar una copia” y mándela por mensaje.</p>);
     let i = 0;
     const titulo = <b></b> as HTMLElement, imagen = <div></div> as HTMLElement;
     let ant!: HTMLButtonElement, sig!: HTMLButtonElement;
@@ -85,7 +85,7 @@ export function QrDeDatos({ datos }: { datos: Db }) {
       <p class="ayuda">{AYUDA_VIEJA}</p>
     </div>);
     mostrar(0);
-  }).catch(e => caja.replaceChildren(<p class="bad">{e instanceof SinSoporte ? e.message + '. ' : 'No se pudo preparar el código QR en este teléfono. '}Use “⚙️ Copia de seguridad” y mándela por mensaje.</p>));
+  }).catch(e => caja.replaceChildren(<p class="bad">{e instanceof SinSoporte ? e.message + '. ' : 'No se pudo preparar el código QR en este teléfono. '}Use “💾 Copia de seguridad” y mándela por mensaje.</p>));
   return caja;
 }
 
@@ -149,7 +149,7 @@ export function ImagenQr({ texto }: { texto: string | QRCode.QRCodeSegment[] }) 
   const aviso = <p class="bad"></p> as HTMLElement;
   QRCode.toDataURL(texto, OPCIONES_QR)
     .then(url => (img.src = url))
-    .catch(() => (aviso.textContent = 'Hay demasiados datos para un solo código QR. Use “⚙️ Copia de seguridad → 💾 Guardar una copia” y mándela por mensaje.'));
+    .catch(() => (aviso.textContent = 'Hay demasiados datos para un solo código QR. Use “💾 Copia de seguridad → 💾 Guardar una copia” y mándela por mensaje.'));
   return <div>{img}{aviso}</div>;
 }
 

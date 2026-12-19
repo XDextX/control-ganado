@@ -22,12 +22,12 @@ h2{clear:both}
 </style></head><body>
 
 <h1>🐄 Registro de Ganado</h1>
-<p class="sub">Manual de uso · versión 1.4 · diciembre de 2026</p>
+<p class="sub">Manual de uso · versión 1.5 · diciembre de 2026</p>
 
 <div class="indice"><ol>
 <li>Qué es y cómo instalarla</li><li>La pantalla principal</li><li>Agregar un animal</li><li>Anotar lo que pasó</li>
 <li>La ficha del animal</li><li>Avisos de parto y secado</li><li>Pesaje de leche</li><li>Mover animales a otra finca</li>
-<li>Reportes</li><li>Copia de seguridad</li><li>Pasar datos a otro teléfono (QR)</li><li>Letra más grande</li>
+<li>Reportes</li><li>Copia de seguridad</li><li>Pasar datos a otro teléfono (QR)</li><li>Configuración</li>
 <li>Eliminar datos</li><li>Comentarios</li><li>Preguntas frecuentes</li>
 </ol></div>
 
@@ -62,9 +62,9 @@ h2{clear:both}
 <li><b>🔍 Buscar animal</b>: escriba los <b>últimos números del arete</b> (por ejemplo <i>4521</i>) o el nombre. Los resultados aparecen justo debajo.</li>
 <li>Botones: <b class="btn blanco">📲 Pasar lo anotado</b>, <b class="btn blanco">🚚 Mover animales</b>, <b class="btn blanco">🥛 Pesaje de leche</b> y <b class="btn blanco">📋 Reportes</b>.</li>
 <li><b>Aviso de copia</b>: si lleva 7 días o más sin guardar una copia, se lo recuerda.</li>
-<li><b>⚠️ Próximos 30 días</b>: partos y secados que se acercan (sección 6).</li>
+<li><b>⚠️ Próximos 30 días</b> (o los que elija en Configuración): partos y secados que se acercan (sección 6).</li>
 <li><b>Mis animales</b>: la lista completa, que se puede filtrar por <b>finca</b>. Va de 15 en 15, con los botones <b class="btn blanco">← Anterior</b> y <b class="btn blanco">Siguiente →</b> al final.</li>
-<li>Al final: <b>⚙️ Copia de seguridad</b>, <b>🗑️ Eliminar datos</b> y <b>💬 Enviar comentarios o ideas</b>.</li>
+<li>Al final: <b>💾 Copia de seguridad</b>. Arriba, <b>⚙️ Configuración</b> (sección 12).</li>
 </ul>
 <h3>Cómo leer la tarjeta de cada animal</h3>
 <ul>
@@ -121,9 +121,9 @@ h2{clear:both}
 
 <h2>6. Avisos de parto y secado</h2>
 <ul>
-<li><b>Parto probable</b> = fecha de la última monta + <b>283 días</b>. Si al confirmar la preñez anotó de cuántos meses está, se cuenta desde ahí.</li>
-<li><b>Secado</b> (solo vacas de leche) = <b>60 días antes</b> del parto probable.</li>
-<li>En la pantalla principal aparecen los que faltan <b>30 días o menos</b>, un renglón por animal: “parto en 12 días”, “secado atrasado 5 días”. Toque el animal para anotar lo que pasó.</li>
+<li><b>Parto probable</b> = fecha de la última monta + <b>283 días</b> (se puede cambiar en Configuración). Si al confirmar la preñez anotó de cuántos meses está, se cuenta desde ahí.</li>
+<li><b>Secado</b> (solo vacas de leche) = <b>60 días antes</b> del parto probable (se puede cambiar en Configuración).</li>
+<li>En la pantalla principal aparecen los que faltan <b>30 días o menos</b> (o los que elija en Configuración), un renglón por animal: “parto en 12 días”, “secado atrasado 5 días”. Toque el animal para anotar lo que pasó.</li>
 <li>El parto sale en morado con 🍼 y el secado en azul, con borde de rayitas y una gota tachada. Si ya pasó la fecha, el aviso se pone <b>rojo</b> y dice «atrasado».</li>
 <li>El aviso de secado se quita al anotar el <b>Secado</b>; los dos se quitan al anotar el <b>Parto</b> o <b>Aborto / vacía</b>.</li>
 </ul>
@@ -174,7 +174,7 @@ h2{clear:both}
 
 <h2>10. Copia de seguridad</h2>
 <img class="cap" src="capturas/copia.png" alt="Sección Copia de seguridad con los botones para enviar, guardar, recuperar y pegar la copia">
-<p>Al final de la pantalla principal, en <b>⚙️ Copia de seguridad</b>:</p>
+<p>Al final de la pantalla principal, en <b>💾 Copia de seguridad</b>:</p>
 <ul>
 <li><b class="btn blanco">📲 Enviar una copia (por mensaje)</b>: abre el menú de compartir con un archivo que tiene <b>todos</b> sus datos. Mándeselo a usted mismo o a otro teléfono. En la computadora el botón dice <b>💾 Guardar una copia</b>.</li>
 <li><b class="btn blanco">💾 Guardar la copia en este teléfono</b>: guarda el archivo en <b>Descargas</b>.</li>
@@ -200,19 +200,32 @@ h2{clear:both}
 </table>
 <p>Todo lo que llega por QR <b>se suma sin borrar nada</b>. La primera vez, el teléfono pide permiso para usar la cámara: toque <b>Permitir</b>. Si lo negó, la app explica cómo darlo. La cámara se apaga sola si cambia de app.</p>
 
-<h2>12. Letra más grande</h2>
-<p>Arriba a la derecha, <b>🔍 Letra más grande</b> agranda toda la app en ese teléfono. Tóquelo otra vez (<b>Letra normal</b>) para volver.</p>
+<h2>12. Configuración</h2>
+<img class="cap" src="capturas/configuracion.png" alt="Pantalla Configuración con la letra, los días de partos y secados, y los botones para guardar y volver todo a como venía">
+<p>Arriba a la derecha, <b>⚙️ Configuración</b>. Todo lo de aquí cambia <b>solo en ese teléfono</b>:</p>
+<ul>
+<li><b>🔍 Letra más grande</b> agranda toda la app. Tóquelo otra vez (<b>Letra normal</b>) para volver.</li>
+<li><b>Fechas de partos y secados</b> (número entero; entre paréntesis, el de siempre):
+  <ul>
+  <li>días para los avisos (30), de 7 a 120;</li>
+  <li>días de secado antes del parto (60), de 30 a 90;</li>
+  <li>días de gestación (283), de 260 a 300.</li>
+  </ul>
+  Escriba los números y toque <b>💾 Guardar los días</b>. Si uno se sale del rango, la app dice cuál y no guarda ninguno hasta corregirlo. Si toca <b>← Volver</b> sin guardar, la app le pregunta si quiere guardarlos. Estos días no van en la copia de seguridad ni al pasar datos por QR: si usa varios teléfonos, ponga los mismos números en todos para que den las mismas fechas. Si toca el botón «atrás» del teléfono, también pregunta. En el ejemplo con animales inventados no se puede cambiar nada de esta pantalla (sale con 🔒).</li>
+<li><b>↩️ Volver todo a como venía</b> deja la letra normal y los días de siempre (30, 60 y 283). No toca sus animales. En el ejemplo no funciona.</li>
+<li>Ahí también están <b>💬 Enviar comentarios o ideas</b> y, al final y aparte, <b>🗑️ Eliminar datos</b>. Borrar los datos no cambia la letra ni los días.</li>
+</ul>
 
 <h2>13. Eliminar datos</h2>
 <div class="nota"><b>Cuidado: borrar es para siempre y no se puede deshacer.</b> Si un animal se vendió o murió, <b>no lo elimine</b>: use “Otro → Vendido / Murió” para que quede el registro.</div>
 <ul>
 <li><b>Un animal:</b> en su ficha, <b>🗑️ Eliminar este animal</b>.</li>
-<li><b>Todo lo del teléfono:</b> al final de la pantalla principal, <b>🗑️ Eliminar datos → Borrar TODOS los datos</b>. Antes, guarde una copia.</li>
+<li><b>Todo lo del teléfono:</b> en <b>⚙️ Configuración</b>, <b>🗑️ Eliminar datos → Borrar TODOS los datos</b>. Antes, guarde una copia.</li>
 </ul>
 <p>En los dos casos hay que escribir la palabra <b>BORRAR</b> y tocar <b class="btn rojo">🗑️ Sí, borrar para siempre</b>. Si se arrepiente, toque <b>✋ No, cancelar</b>.</p>
 
 <h2>14. Comentarios</h2>
-<p>Al final de la pantalla principal, <b>💬 Enviar comentarios o ideas</b>: escriba qué no se entiende, qué falla o qué le gustaría, y toque <b>✉️ Enviar por correo</b>. Solo se envía lo que usted escribe, nunca datos del ganado.</p>
+<p>En <b>⚙️ Configuración</b>, <b>💬 Enviar comentarios o ideas</b>: escriba qué no se entiende, qué falla o qué le gustaría, y toque <b>✉️ Enviar por correo</b>. Solo se envía lo que usted escribe, nunca datos del ganado.</p>
 
 <h2>15. Preguntas frecuentes</h2>
 <p><b>¿Se pierden los datos si cierro la app o apago el teléfono?</b> No, quedan guardados.</p>

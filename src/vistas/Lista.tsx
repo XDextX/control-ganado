@@ -3,8 +3,8 @@ import { abrirPesaje } from './Pesaje';
 import { Animal, alertas, coincide, diasHasta, edad, estaSeca, fincas, haceCuanto, kilos, claseAviso, textoAviso, porArete, prenezAbierta, retiro, textoEvento, totalPesaje, ultimoEvento, ultimoPesaje } from '../datos';
 import { abrir, est, ir, render, verEjemplo } from '../estado';
 import { AvisoRespaldo, CopiaSeguridad } from '../componentes/CopiaSeguridad';
-import { EliminarDatos } from '../componentes/EliminarDatos';
-import { Comentarios } from '../componentes/Comentarios';
+import { LETRA, ajustes } from '../ajustes';
+import { VIO_CONFIG } from './Configuracion';
 import { NombreYArete } from '../componentes/Arete';
 
 // Una tarjeta que abre el animal con un toque, o con el teclado (Tab para llegar, Enter o espacio para abrir).
@@ -15,6 +15,12 @@ const abrible = (a: Animal) => ({
 });
 
 
+// Quien ya usaba la letra grande arriba (tiene la clave guardada) la encuentra: se muestra hasta que abre Configuración una vez.
+function PistaLetra() {
+  let visto = true; try { visto = !!localStorage.getItem(VIO_CONFIG) || localStorage.getItem(LETRA) === null } catch { /* sin almacenamiento: no molestar */ }
+  return visto ? null : <p class="ayuda">🔍 La letra más grande ahora está en <b>⚙️ Configuración</b>, arriba.</p>;
+}
+
 // Un renglón por animal, con todo lo que le toca.
 function Alertas() {
   const al = alertas(est.db);
@@ -22,7 +28,7 @@ function Alertas() {
   const porAnimal = new Map<string, typeof al>();
   for (const x of al) porAnimal.set(x.a.arete, [...(porAnimal.get(x.a.arete) ?? []), x]);
   return (
-    <div class="card"><h2>⚠️ Próximos 30 días</h2>
+    <div class="card"><h2>⚠️ Próximos {ajustes().avisos} días</h2>
       <p class="ayuda">Toque un animal para anotar lo que pasó.</p>
       <ul>
         {[...porAnimal.values()].map(xs => (
@@ -117,6 +123,7 @@ export function Lista() {
         <p>Si ya tiene una copia de sus datos, toque <b>“📂 Recuperar una copia”</b>, al final de esta pantalla.</p>
         <button class="grande" onClick={() => verEjemplo(true)}>👀 Ver un ejemplo con animales inventados</button>
       </div>}
+      <PistaLetra />
       <button class="pri grande" onClick={() => ir('escaner')}>📷 Escanear código QR</button>
       <button class="pri grande" onClick={() => abrir(null)}>➕ Agregar un animal</button>
       {hay && <>
@@ -144,8 +151,6 @@ export function Lista() {
       </button>}
       <div id="lista" ref={(el: HTMLElement) => (cont = el)}><Tarjetas cambiar={pintar} /></div>
       <CopiaSeguridad />
-      {hay && <EliminarDatos />}
-      <Comentarios />
     </section>
   );
 }

@@ -80,7 +80,7 @@ export function CopiaSeguridad() {
   let archivo!: HTMLInputElement, manual!: HTMLTextAreaElement, pegado!: HTMLTextAreaElement, falta!: HTMLElement;
   return (
     <details open={!Object.keys(est.db.animales).length}>
-      <summary>⚙️ Copia de seguridad</summary>
+      <summary>💾 Copia de seguridad</summary>
       <p class="ayuda">Guarde una copia seguido para no perder sus datos si se daña o cambia de teléfono. También sirve para pasar todos los animales a otro teléfono por mensaje. Si el otro teléfono no la puede abrir, que abra la app con internet para que se actualice.</p>
       <button class="grande" onClick={guardarCopia}>{textoCopia()}</button>
       {/* En el teléfono el botón de arriba abre el menú de compartir; este guarda el archivo en Descargas */}

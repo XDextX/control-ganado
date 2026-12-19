@@ -23,7 +23,7 @@ Abra el enlace con señal, espere a que cargue y siga los pasos de su navegador.
 
 Si el teléfono pregunta si el navegador puede agregar íconos, toque **Permitir**.
 
-**Cada navegador guarda sus propios datos.** Si cambia de navegador, antes pase sus animales: en el viejo, **⚙️ Copia de seguridad → ✉️ Enviar la copia como texto**; en el nuevo, péguela en **Pegue aquí una copia recibida como texto**.
+**Cada navegador guarda sus propios datos.** Si cambia de navegador, antes pase sus animales: en el viejo, **💾 Copia de seguridad → ✉️ Enviar la copia como texto**; en el nuevo, péguela en **Pegue aquí una copia recibida como texto**.
 
 <p>
   <img src="public/capturas/lista.png" width="200" alt="Pantalla principal: avisos de partos y secados y lista de animales">
@@ -36,7 +36,7 @@ Si el teléfono pregunta si el navegador puede agregar íconos, toque **Permitir
 
 - Registro por número de arete, nombre, finca, raza, sexo y categoría.
 - Eventos fechados: celo, monta o inseminación, preñez, parto, aborto, destete, secado y salida (venta, muerte o baja).
-- Avisos de fecha probable de parto (monta + 283 días, o desde los meses de preñez que diga el veterinario) y de secado (60 días antes del parto, en ganado de leche).
+- Avisos de fecha probable de parto (monta + 283 días, o desde los meses de preñez que diga el veterinario) y de secado (60 días antes del parto, en ganado de leche). Los días se pueden cambiar en ⚙️ Configuración.
 - Pesaje de leche de mañana y tarde por finca, con aviso de números raros.
 - Traslados de uno o varios animales entre fincas, con historial.
 - Reportes por finca, partos y secados, salidas, traslados y pesajes: se envían como foto o se guardan en PDF.
@@ -49,7 +49,7 @@ Los datos se guardan **solo en el teléfono** de quien usa la app. No hay servid
 
 ## Comentarios
 
-Dentro de la app, al final de la pantalla principal: **“💬 Enviar comentarios o ideas”**, o escriba a germonram@gmail.com. También puede abrir un reporte en la pestaña *Issues* de este repositorio.
+Dentro de la app, en **⚙️ Configuración**: **“💬 Enviar comentarios o ideas”**, o escriba a germonram@gmail.com. También puede abrir un reporte en la pestaña *Issues* de este repositorio.
 
 ## Para desarrollar
 
